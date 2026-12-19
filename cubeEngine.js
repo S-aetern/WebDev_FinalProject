@@ -61,7 +61,15 @@ class OccupyCubeEngine {
         { face: 'F', idx: [8, 5, 2] }
       ]
     };
-    this.winLines = [, [3, 4, 5], [6, 7, 8], // 橫線, [1, 4, 7], [2, 5, 8], // 直線, [2, 4, 6]             // 斜線
+    this.winLines = [
+      new Array(0, 1, 2),
+      new Array(3, 4, 5),
+      new Array(6, 7, 8),
+      new Array(0, 3, 6),
+      new Array(1, 4, 7),
+      new Array(2, 5, 8),
+      new Array(0, 4, 8),
+      new Array(2, 4, 6)
     ];
     this.reset();
   }
