@@ -6,7 +6,8 @@
  * 3. ranking.html -> AJAX 動態撈取勝率排行榜、篩選、修改個人暱稱 (PATCH)、刪除對戰紀錄 (DELETE)
  */
 
-const API_BASE = '/api';
+const API_BASE = window.location.port === '5500' ? 'http://localhost:8080/api' : '/api';
+
 
 // ==========================================
 // 1. 玩家憑證與 localStorage 狀態管理
