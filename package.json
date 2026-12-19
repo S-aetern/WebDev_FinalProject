@@ -1,0 +1,20 @@
+{
+  "name": "occupy-cube",
+  "version": "1.0.0",
+  "description": "占地魔方 Occupy Cube - 結合 3x3 魔術方塊與井字遊戲的互動式全端網頁應用程式",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
