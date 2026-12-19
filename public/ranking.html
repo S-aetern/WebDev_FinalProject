@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>占地魔方 Occupy Cube - 勝率排行榜</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .select-input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-size: 0.92rem;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+    }
+
+    .data-table th {
+      background: #0f172a;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+
+    .data-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .inline-form input {
+      max-width: 260px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid #334155;
+      margin: 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 全站共用導覽列 -->
+  <nav class="navbar">
+    <div class="brand">🎲 占地魔方 Occupy Cube</div>
+    <div class="nav-links">
+      <a href="index.html">遊戲大廳</a>
+      <a href="game.html">開始對戰</a>
+      <a href="ranking.html" class="active">勝率排行榜</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 全局勝率排行榜 -->
+    <section class="section-block">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin: 0 0 4px;">🏆 全局勝率排行榜</h2>
+          <p class="hint" style="margin: 0;">依據玩家總勝率（勝場 ÷ 總場次）即時排序</p>
+        </div>
+
+        <div>
+          <label for="minGamesFilter" style="font-size: 0.88rem; color: #94a3b8; margin-right: 6px;">篩選條件：</label>
+          <select id="minGamesFilter" class="select-input">
+            <option value="0">顯示全部玩家</option>
+            <option value="3">至少遊玩 3 場以上</option>
+            <option value="5">至少遊玩 5 場以上</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>玩家名稱</th>
+                <th>勝場</th>
+                <th>敗 / 平</th>
+                <th>總場次</th>
+                <th>勝率</th>
+              </tr>
+            </thead>
+            <tbody id="rankingBody">
+              <tr>
+                <td colspan="6" style="text-align: center; color: #94a3b8;">載入中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 個人戰績與帳號管理 (登入後自動顯示，支援 PATCH 更新名稱 & DELETE 刪除紀錄) -->
+    <section id="myProfileSection" class="section-block hidden">
+      <div class="section-header">
+        <h2>⚙️ 個人資料與對戰紀錄管理</h2>
+        <p class="hint">可在此修改排行榜顯示名稱，或刪除異常／測試對戰紀錄（系統將自動重算勝率）。</p>
+      </div>
+
+      <div class="card">
+        <!-- 修改顯示名稱表單 (對應 PATCH /api/users/profile) -->
+        <h3 style="margin-top: 0; font-size: 1.05rem;">修改排行榜顯示名稱</h3>
+        <form id="formUpdateName" class="inline-form">
+          <input type="text" id="editDisplayName" placeholder="輸入新的顯示名稱 (1~12字)" required maxlength="12" />
+          <button type="submit" class="btn btn-primary">儲存新名稱</button>
+          <span id="updateNameMsg" style="font-size: 0.88rem; color: #34d399;"></span>
+        </form>
+
+        <hr class="divider" />
+
+        <!-- 個人歷史對戰列表 (對應 GET /api/matches/my 與 DELETE /api/matches/:id) -->
+        <h3 style="margin-top: 0; font-size: 1.05rem;">我的歷史對戰紀錄</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>對戰時間</th>
+                <th>對戰雙方</th>
+                <th>勝負結果</th>
+                <th>總回合</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="myMatchesBody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: #94a3b8;">載入紀錄中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    占地魔方 Occupy Cube — 互動式全端 Web 應用程式期末專案
+  </footer>
+
+  <script src="gameUI.js"></script>
+</body>
+</html>
