@@ -1,0 +1,333 @@
+:root {
+  --bg-main: #0b1120;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --border-color: #334155;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --color-O: #38bdf8;
+  --color-X: #fb7185;
+  --color-primary: #3b82f6;
+  --color-danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* 導覽列 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-O);
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-O);
+}
+
+/* 主容器 */
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Hero 橫幅 */
+.hero-card {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero-card h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  max-width: 600px;
+  margin: 0 auto 22px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 區塊標題 */
+.section-block {
+  margin-bottom: 36px;
+}
+
+.section-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.section-header .hint {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* 通用卡片與按鈕 */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.btn-O {
+  background: var(--color-O);
+  color: #0f172a;
+}
+
+.btn-X {
+  background: var(--color-X);
+  color: #0f172a;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* 雙人登錄網格 */
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.border-O {
+  border-top: 4px solid var(--color-O);
+}
+
+.border-X {
+  border-top: 4px solid var(--color-X);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.badge-O {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--color-O);
+}
+
+.badge-X {
+  background: rgba(251, 113, 133, 0.18);
+  color: var(--color-X);
+}
+
+.login-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* 分頁切換按鈕 (登入 / 註冊) */
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--bg-input);
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 7px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #334155;
+  color: #fff;
+}
+
+/* 表單控制項 */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: var(--bg-input);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-O);
+}
+
+.form-msg {
+  min-height: 20px;
+  font-size: 0.85rem;
+  margin: 6px 0 10px;
+  color: #fbbf24;
+}
+
+.logged-panel {
+  background: var(--bg-input);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.winrate-tag {
+  color: var(--color-O);
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 規則四格網格 */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.rule-step {
+  font-weight: 800;
+  color: var(--color-O);
+  margin-bottom: 6px;
+}
+
+.rule-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  font-size: 0.85rem;
+  border-top: 1px solid #1f2937;
+}
+
+/* RWD 手機響應式排版 */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-links a {
+    margin: 0 10px;
+  }
+  .auth-grid,
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-card h1 {
+    font-size: 1.55rem;
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>占地魔方 - 對戰室</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cube.css" />
+  <style>
+    /* 若尚未建立 style.css，此內嵌樣式可確保版面正常顯示 */
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #f1f5f9; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #111827; border-bottom: 1px solid #1f2937; }
+    .navbar a { color: #94a3b8; text-decoration: none; margin-left: 18px; font-weight: 600; }
+    .navbar a:hover, .navbar a.active { color: #38bdf8; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .scoreboard { display: flex; justify-content: space-around; align-items: center; background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 14px; }
+    .player-card { text-align: center; }
+    .player-card .badge-O { color: #38bdf8; font-weight: 800; font-size: 1.2rem; }
+    .player-card .badge-X { color: #fb7185; font-weight: 800; font-size: 1.2rem; }
+    .status-banner { text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 1.05rem; background: #1d4ed8; color: #fff; margin-bottom: 12px; }
+    .status-banner.step-rotate { background: #b45309; }
+    .status-banner.game-over { background: #047857; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; place-items: center; z-index: 50; }
+    .modal-overlay.show { display: grid; }
+    .modal-box { background: #1e293b; border: 1px solid #475569; border-radius: 16px; padding: 28px; max-width: 400px; width: 90%; text-align: center; }
+    .btn-primary { background: #38bdf8; color: #0f172a; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div style="font-weight: 800; font-size: 1.2rem; color: #38bdf8;">🎲 占地魔方 Occupy Cube</div>
+    <div>
+      <a href="index.html">遊戲大廳</a>
+      <a href="game.html" class="active">開始對戰</a>
+      <a href="ranking.html">勝率排行榜</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 雙方計分與鎖定面數 -->
+    <section class="scoreboard">
+      <div class="player-card">
+        <div class="badge-O">玩家 O：<span id="nameO">訪客 O</span></div>
+        <div>已鎖定面數：<strong id="scoreO">0</strong> / 3</div>
+      </div>
+      <div style="font-weight: 800; color: #64748b;">VS</div>
+      <div class="player-card">
+        <div class="badge-X">玩家 X：<span id="nameX">訪客 X</span></div>
+        <div>已鎖定面數：<strong id="scoreX">0</strong> / 3</div>
+      </div>
+    </section>
+
+    <!-- 回合行動提示 -->
+    <div id="statusBanner" class="status-banner">載入中...</div>
+
+    <!-- 3x3 魔方六面展開區 -->
+    <section id="cubeNet" class="cube-net"></section>
+
+    <div style="text-align: center; margin-top: 16px;">
+      <button id="btnRestart" class="btn-primary" style="background: #475569; color: #fff;">重新開局</button>
+    </div>
+  </main>
+
+  <!-- 遊戲結束結算視窗 -->
+  <div id="resultModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2 id="resultTitle" style="margin-top: 0;">對戰結束</h2>
+      <p id="resultDesc" style="color: #cbd5e1; line-height: 1.6;"></p>
+      <p id="syncStatus" style="font-size: 0.85rem; color: #38bdf8;"></p>
+      <button id="btnPlayAgain" class="btn-primary">再玩一局</button>
+      <a href="ranking.html" class="btn-primary" style="display: inline-block; text-decoration: none; background: #334155; color: #fff; margin-left: 8px;">查看排行榜</a>
+    </div>
+  </div>
+
+  <script src="cubeEngine.js"></script>
+  <script src="gameUI.js"></script>
+</body>
+</html>
