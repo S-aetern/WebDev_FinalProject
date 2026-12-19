@@ -89,15 +89,64 @@ class OccupyCubeEngine {
     this.totalTurns = 0;
   }
 
-  // 檢查某個面是否允許轉動 (不可轉動已鎖定面，也不可轉動會動到已鎖定面格子的相鄰面)
+    // 檢查某個面是否允許轉動：
+  // 1. 已被鎖定的面本身不可直接轉動
+  // 2. 模擬轉動後，所有「已鎖定的面」都必須依然保有該佔領者的至少一條連線（不會破壞已鎖定的連線）
   canRotateFace(face) {
     if (this.gameOver || this.step !== 'ROTATE') return false;
     if (this.locked[face] !== null) return false;
-    for (const adj of this.adjacentFaces[face]) {
-      if (this.locked[adj] !== null) return false;
+
+    // 複製目前盤面進行模擬試轉（順時針或逆時針影響的邊緣格子集合相同，試轉一次即可）
+    const tempBoard = {};
+    for (const f of this.faces) {
+      tempBoard[f] = this.board[f].slice();
     }
+    this._applyRotationOnBoard(tempBoard, face);
+
+    // 檢查所有已鎖定的面，在試轉後是否仍維持該鎖定者的連線
+    for (const lockedFace of this.faces) {
+      const owner = this.locked[lockedFace];
+      if (!owner) continue;
+
+      const cells = tempBoard[lockedFace];
+      const stillHasLine = this.winLines.some(([a, b, c]) => {
+        return cells[a] === owner && cells[b] === owner && cells[c] === owner;
+      });
+
+      if (!stillHasLine) return false; // 會破壞已鎖定面的連線 -> 禁止此轉動
+    }
+
     return true;
   }
+
+  // 在指定盤面物件上執行單次順時針旋轉（供正式轉動與模擬檢查共用）
+  _applyRotationOnBoard(targetBoard, face) {
+    const f = targetBoard[face];
+    targetBoard[face] = [
+      f[6], f[3], f[0],
+      f[7], f[4], f[1],
+      f[8], f[5], f[2]
+    ];
+
+    const cycle = this.edgeCycles[face];
+    const saved = cycle[3].idx.map(i => targetBoard[cycle[3].face][i]);
+    for (let c = 3; c > 0; c--) {
+      const curr = cycle[c];
+      const prev = cycle[c - 1];
+      for (let k = 0; k < 3; k++) {
+        targetBoard[curr.face][curr.idx[k]] = targetBoard[prev.face][prev.idx[k]];
+      }
+    }
+    for (let k = 0; k < 3; k++) {
+      targetBoard[cycle[0].face][cycle[0].idx[k]] = saved[k];
+    }
+  }
+
+  // 執行單次順時針旋轉（直接呼叫共用旋轉邏輯）
+  _rotateFaceCWOnce(face) {
+    this._applyRotationOnBoard(this.board, face);
+  }
+
 
   // 取得目前所有合法可轉動的面
   getRotatableFaces() {
