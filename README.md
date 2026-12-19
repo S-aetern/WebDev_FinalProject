@@ -3,29 +3,43 @@
 ## 1. 專案簡介
 「占地魔方」是一款結合 **3×3 魔術方塊空間旋轉** 與 **井字遊戲（OOXX）連線策略** 的雙人對戰全端網頁應用程式。
 * **核心玩法**：玩家 O 與玩家 X 輪流行動，每回合需依序執行「**步驟 1：選格占地**」與「**步驟 2：旋轉魔方**」。當任一面連成 3 連線時該面立即鎖定歸屬（後續禁止佔領該面，且禁止執行會破壞已鎖定連線的轉動）。率先鎖定 **3 個面** 或佔滿 54 格時佔領最多面者獲勝。
-* **全端功能**：支援雙人記名註冊與 JWT 身份驗證、對戰結算自動重算勝率、全局勝率排行榜篩選、個人顯示名稱修改與歷史戰績管理。
+* **後端功能**：支援雙人記名註冊與 JWT 身份驗證、對戰結算自動重算勝率、全局勝率排行榜篩選、個人顯示名稱修改與歷史戰績管理。
 
 ---
 
 ## 2. 系統架構圖
-```mermaid
-graph LR
-    Client["前端瀏覽器 (HTML5 / CSS3 / Vanilla JS)"] -->|RESTful API + JWT (Fetch)| Server["後端伺服器 (Node.js + Express.js)"]
-    Server -->|Mongoose ODM| DB[("MongoDB Atlas 雲端資料庫")]
-    GitHub["GitHub Repository (Feature Branch + PR)"] -->|CI/CD 自動部署| Render["Render 雲端託管平台"]
-```
+WebDev_FinalProject<br>
+|-node_modules<br>
+|-public<br>
+|&emsp;|-index.html<br>
+|&emsp;|-game.html<br>
+|&emsp;|-ranking.html<br>
+|&emsp;|-style.css<br>
+|&emsp;|-cube.css<br>
+|&emsp;|-gameUI.js<br>
+|&emsp;'-cubeEngine.js<br>
+|-.env<br>
+|-.gitignore<br>
+|-server.js<br>
+|-models.js<br>
+|-package.json<br>
+'-package-lock.json
 
 ---
 
 ## 3. 環境設定與本機啟動步驟
-### 前置需求
+
+### 已架設在Reander上
+網址:https://ooxxcube.onrender.com
+---
+### 本地端前置需求
 * Node.js >= 18.0.0
-* MongoDB Atlas 帳號與資料庫連線字串
+* MongoDB Atlas
 
 ### 安裝與執行
 1. 複製專案並安裝依賴套件：
    ```bash
-   git clone <你的_GitHub_Repo_網址>
+   git clone https://github.com/S-aetern/WebDev_FinalProject
    cd occupy-cube
    npm install
    ```
@@ -66,7 +80,7 @@ graph LR
 ---
 
 ## 6. AI 工具使用說明
-* **使用工具**：Google Gemini / AI 程式開發助手
-* **輔助環節與驗證方式**：
-  1. **演算法設計**：協助建立 3×3 魔方六面展開資料結構、相鄰邊緣 12 格連動置換表，以及「模擬試轉保護已鎖定連線」的邏輯驗證。
-  2. **前後端架構與 API**：協助規劃 Express.js RESTful API 路由、Mongoose 關聯 Schema 與前端 Fetch 非同步串接，並經由本機實測與邊界案例測試確認無誤。
+* **使用工具**：Google Gemini
+* **使用方式**：
+  1. **程式生成**：實話說，幾乎所有，我只有DEBUG和改文字有親自改到程式碼，其餘更動以AI對話更改。協助建立3×3魔方六面展開資料結構、相鄰邊緣12格連動置換表，以及「模擬試轉保護已鎖定連線」的邏輯驗證。
+  2. **後端架構**：規劃後端架構、生成server.js等候端檔案、輔助我連結Mongodb與上傳Render。
