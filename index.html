@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>占地魔方 Occupy Cube - 遊戲大廳</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 全站共用導覽列 -->
+  <nav class="navbar">
+    <div class="brand">🎲 占地魔方 Occupy Cube</div>
+    <div class="nav-links">
+      <a href="index.html" class="active">遊戲大廳</a>
+      <a href="game.html">開始對戰</a>
+      <a href="ranking.html">勝率排行榜</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero 橫幅與快速啟動 -->
+    <header class="hero-card">
+      <h1>3×3 魔術方塊 × 井字遊戲</h1>
+      <p class="subtitle">
+        每回合「先占地、再轉魔方」，率先連成一線並鎖定 <strong>3 個面</strong> 即可稱霸全場！
+      </p>
+      <div class="hero-actions">
+        <button id="btnStartRanked" class="btn btn-primary">⚔️ 進入對戰室（使用已登錄玩家）</button>
+        <button id="btnQuickGuest" class="btn btn-secondary">⚡ 訪客快速試玩（不計入排行）</button>
+      </div>
+    </header>
+
+    <!-- 雙人玩家登錄 / 註冊區 (滿足身份驗證與自訂顯示名稱需求) -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>👤 玩家登錄（紀錄勝率與排行榜名稱）</h2>
+        <p class="hint">兩人對戰可分別登錄帳號，對戰結束後系統將自動結算並更新雙方勝率。</p>
+      </div>
+
+      <div class="auth-grid">
+        <!-- 玩家 O 登錄卡片 -->
+        <div class="card auth-card border-O" data-side="O">
+          <div class="card-top">
+            <span class="badge badge-O">先手玩家 O</span>
+            <span id="statusO" class="login-status">未登錄（訪客 O）</span>
+          </div>
+
+          <!-- 已登錄狀態面板 -->
+          <div id="loggedPanelO" class="logged-panel hidden">
+            <p>目前玩家：<strong id="displayO">-</strong></p>
+            <p class="winrate-tag">目前勝率：<span id="rateO">0.0%</span></p>
+            <button type="button" class="btn btn-danger btn-sm btn-logout" data-side="O">登出玩家 O</button>
+          </div>
+
+          <!-- 登錄 / 註冊表單 -->
+          <form id="formO" class="auth-form" novalidate>
+            <div class="mode-tabs">
+              <button type="button" class="tab-btn active" data-mode="login">登入帳號</button>
+              <button type="button" class="tab-btn" data-mode="register">註冊新帳號</button>
+            </div>
+
+            <div class="form-group">
+              <label for="userO">登入帳號（英數字 3~16 碼）</label>
+              <input type="text" id="userO" name="username" placeholder="例如：player01" required minlength="3" maxlength="16" />
+            </div>
+
+            <div class="form-group register-only hidden">
+              <label for="nickO">排行榜顯示名稱（自己取，1~12 字）</label>
+              <input type="text" id="nickO" name="displayName" placeholder="例如：魔方戰神" maxlength="12" />
+            </div>
+
+            <div class="form-group">
+              <label for="passO">密碼（至少 4 碼）</label>
+              <input type="password" id="passO" name="password" placeholder="請輸入密碼" required minlength="4" />
+            </div>
+
+            <p id="msgO" class="form-msg"></p>
+            <button type="submit" class="btn btn-O full-width">確認登錄玩家 O</button>
+          </form>
+        </div>
+
+        <!-- 玩家 X 登錄卡片 -->
+        <div class="card auth-card border-X" data-side="X">
+          <div class="card-top">
+            <span class="badge badge-X">後手玩家 X</span>
+            <span id="statusX" class="login-status">未登錄（訪客 X）</span>
+          </div>
+
+          <!-- 已登錄狀態面板 -->
+          <div id="loggedPanelX" class="logged-panel hidden">
+            <p>目前玩家：<strong id="displayX">-</strong></p>
+            <p class="winrate-tag">目前勝率：<span id="rateX">0.0%</span></p>
+            <button type="button" class="btn btn-danger btn-sm btn-logout" data-side="X">登出玩家 X</button>
+          </div>
+
+          <!-- 登錄 / 註冊表單 -->
+          <form id="formX" class="auth-form" novalidate>
+            <div class="mode-tabs">
+              <button type="button" class="tab-btn active" data-mode="login">登入帳號</button>
+              <button type="button" class="tab-btn" data-mode="register">註冊新帳號</button>
+            </div>
+
+            <div class="form-group">
+              <label for="userX">登入帳號（英數字 3~16 碼）</label>
+              <input type="text" id="userX" name="username" placeholder="例如：player02" required minlength="3" maxlength="16" />
+            </div>
+
+            <div class="form-group register-only hidden">
+              <label for="nickX">排行榜顯示名稱（自己取，1~12 字）</label>
+              <input type="text" id="nickX" name="displayName" placeholder="例如：連線大師" maxlength="12" />
+            </div>
+
+            <div class="form-group">
+              <label for="passX">密碼（至少 4 碼）</label>
+              <input type="password" id="passX" name="password" placeholder="請輸入密碼" required minlength="4" />
+            </div>
+
+            <p id="msgX" class="form-msg"></p>
+            <button type="submit" class="btn btn-X full-width">確認登錄玩家 X</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 遊戲規則說明區 -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>📖 遊戲規則一覽</h2>
+      </div>
+      <div class="rules-grid">
+        <div class="card rule-item">
+          <div class="rule-step">步驟 1：占地</div>
+          <p>輪到你的回合時，先在任一<strong>尚未被鎖定</strong>的魔方面上，點選一個空格填入 <strong>O</strong> 或 <strong>X</strong>。</p>
+        </div>
+        <div class="card rule-item">
+          <div class="rule-step">步驟 2：轉魔方</div>
+          <p>占地後必須選擇一個可轉動的面進行 <strong>90° 順／逆時針旋轉</strong>（相鄰四面邊緣 3 格會同步連動）。</p>
+        </div>
+        <div class="card rule-item">
+          <div class="rule-step">連線與鎖定層</div>
+          <p>轉動後若任一面出現<strong>橫、直、斜 3 連線</strong>，該面立即鎖定歸屬該方；後續不可再佔該面，也不可轉動會影響該面的相鄰層。</p>
+        </div>
+        <div class="card rule-item">
+          <div class="rule-step">勝負與排行榜</div>
+          <p>當 <strong>3 個面被成功鎖定</strong> 或 <strong>54 格全滿</strong> 時遊戲結束，佔領最多面者獲勝，系統依<strong>總勝率</strong>進行排名。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    占地魔方 Occupy Cube — 互動式全端 Web 應用程式期末專案
+  </footer>
+
+  <script src="gameUI.js"></script>
+</body>
+</html>
