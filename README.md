@@ -29,7 +29,7 @@ WebDev_FinalProject<br>
 
 ## 3. 成果
 
-### 已架設在Reander上
+已架設在Reander上
 網址:https://ooxxcube.onrender.com
 
 ---
