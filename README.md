@@ -6,8 +6,18 @@
 * **後端功能**：支援記名註冊與JWT身份驗證、對戰結算自動重算勝率、勝率排行榜更新。
 
 ---
+## 2. 前端架構設計
+* index.html: 遊戲首頁
+* game.html: 遊玩頁面
+* ranking.html: 排行榜
+* style.css: 共用外觀 (AI告訴我可以加一個底層外觀設定的檔案)
+* cube.css: 魔方外觀
+* cubeEngine.js: 魔方OOXX，遊戲功能
+* gameUI.js: 遊戲畫面互動，登錄
 
-## 2. 系統架構圖
+
+---
+## 3. 系統架構圖
 WebDev_FinalProject<br>
 |-node_modules<br>
 |-public<br>
