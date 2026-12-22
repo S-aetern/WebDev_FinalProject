@@ -12,7 +12,7 @@
 * ranking.html: 排行榜
 * style.css: 共用外觀 (AI告訴我可以加一個底層外觀設定的檔案)
 * cube.css: 魔方外觀
-* cubeEngine.js: 魔方OOXX，遊戲功能
+* cubeEngine.js: 魔方OOXX的遊戲功能，井字遊戲和魔術方塊轉動玩法，以及鎖定。
 * gameUI.js: 遊戲畫面互動，登錄
 
 
